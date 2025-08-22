@@ -1,0 +1,47 @@
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.card img {
+  width: 600px;
+}
+
+.card p {
+  margin-top: 30px;
+}
+
+.card button {
+  padding: 15px;
+  margin-top: 50px;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  background-color: #a62626;
+  color: #fff;
+  transition: 0.3s ease;
+}
+
+.card button:hover {
+  background-color: #c11313;
+}
+
+
+@media(max-width:450px){
+    .card img {
+  width: 400px;
+}
+      .card h2 {
+        font-size: 1.3rem;
+    }
+    .card p {
+        font-size: 0.85rem;
+    }
+}

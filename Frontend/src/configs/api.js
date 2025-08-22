@@ -1,0 +1,42 @@
+import axios from "axios";
+import { getCookie, setCookie } from "../utils/cookie";
+import { getNewTokens } from "../services/token";
+
+const API = axios.create({
+  baseURL: import.meta.env.VITE_BASE_URL,
+  headers: {
+    "Content-Type": "application/json",
+  },
+});
+
+API.interceptors.request.use(
+  (request) => {
+    const accessToken = getCookie("accessToken");
+    if (accessToken) {
+      request.headers["Authorization"] = `Bearer ${accessToken}`;
+    }
+    return request;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
+
+API.interceptors.response.use(
+  (response) => {
+    return response;
+  },
+  async (error) => {
+    const originalRequest = error.config;
+    if (error.response.status === 401 && !originalRequest._retry) {
+      originalRequest._retry = true;
+      const response = await getNewTokens();
+      if (!response?.response) return;
+      setCookie(response.response.data);
+
+      return API(originalRequest);
+    }
+  }
+);
+
+export default API;

@@ -1,0 +1,79 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid rgb(234, 234, 234);
+  padding: 10px 0;
+  margin-bottom: 20px;
+  margin-inline: 20px;
+}
+
+.logo {
+  width: 45px;
+  margin-left: 40px;
+  transform: translateY(3px);
+
+}
+
+.header div {
+  display: flex;
+  align-items: center;
+   gap: 20px;  
+}
+
+.header span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: gray;
+}
+
+.header span p {
+  margin-left: 5px;
+  font-size: 0.9rem;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #a62626;
+  color: #fff;
+  height: 40px;
+  width: 80px;
+  border: none;
+  text-align: center;
+  border-radius: 5px;
+  margin-right: 40px;
+  transition: 0.3s ease;
+}
+
+.button:hover {
+  background-color: #c11313;
+}
+
+.adminIcon {
+  width: 30px;
+  filter: grayscale(100%) brightness(85%) contrast(95%);
+  margin-right: 20px;
+}
+
+@media (max-width: 510px) {
+  .header {
+    margin-inline: 0;
+  }
+  .logo {
+    margin-left: 20px;
+  }
+  .header .location{
+    display: none;
+  }
+  .button{
+    margin-right: 0
+  }
+
+  .header span p {
+    font-size: 0.6rem;
+    margin-left: 5px;
+  }
+}

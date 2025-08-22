@@ -1,0 +1,54 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form h3 {
+  margin-bottom: 30px;
+  margin-top: 50px;
+  border-bottom: 3px solid #a62626;
+  width: fit-content;
+  padding-bottom: 5px;
+}
+
+.form label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.form input {
+  display: block;
+  width: 300px;
+  padding: 5px;
+  border: 1px solid silver;
+  border-radius: 5px;
+}
+
+.form button {
+  width: 140px;
+  margin-top: 20px;
+  background-color: #a62626;
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.form button:disabled {
+  opacity: 0.5;
+}
+
+.form button:hover {
+  background-color: #c11313;
+}
+
+.error {
+  color: red;
+  font-size: 0.7rem;
+  margin-bottom: 10px;
+}

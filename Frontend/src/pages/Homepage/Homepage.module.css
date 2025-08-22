@@ -1,0 +1,11 @@
+.homepage {
+  display: flex;
+  gap: 20px;
+}
+
+
+@media (max-width: 900px) {
+  .homepage {
+    flex-direction:column;
+  }
+}
